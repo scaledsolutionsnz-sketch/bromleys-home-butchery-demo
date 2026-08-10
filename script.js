@@ -62,4 +62,26 @@
     a.target = '_blank';
     a.rel = 'noopener';
   });
+
+  // Hero review widget: rotate through real Google reviews
+  var hrwQuote = document.getElementById('hrwQuote'), hrwName = document.getElementById('hrwName');
+  if (hrwQuote && hrwName && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var hrw = [
+      ['"Amazing quality, meat packed as requested. Sausages are delicious, would highly recommend."', 'Brenda Higgins'],
+      ['"10/10 service. I’ve been taking my deer here for 3 years now and the quality keeps bringing me back."', 'Tian'],
+      ['"Try their dry cured bacon, you won’t be disappointed. Bacon as it should be."', 'Des Wesley'],
+      ['"Beautiful minced goat. Processed 2 young goats and the mince was perfect. Better than beef."', 'Kel Osborne'],
+      ['"The team are a pleasure to deal with, we can’t fault them so we just keep going back."', 'David Wan'],
+      ['"The only place for wild game processing."', 'Mark Jones']
+    ];
+    var hi = 0;
+    setInterval(function () {
+      hi = (hi + 1) % hrw.length;
+      hrwQuote.style.opacity = '0'; hrwName.style.opacity = '0';
+      setTimeout(function () {
+        hrwQuote.textContent = hrw[hi][0]; hrwName.textContent = hrw[hi][1];
+        hrwQuote.style.opacity = '1'; hrwName.style.opacity = '0.88';
+      }, 400);
+    }, 4200);
+  }
 })();
